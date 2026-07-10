@@ -1,5 +1,8 @@
 const importFiles=(r)=> {
-    return r.keys().map(r);
+    return r.keys().map(key => {
+      const module = r(key);
+      return module.default || module;
+    });
   }
   
   const importsRoomsImages =() =>{

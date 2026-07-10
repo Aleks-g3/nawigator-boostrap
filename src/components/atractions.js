@@ -24,10 +24,10 @@ export default class Atractions extends Component {
 const CardsOfAtraction=(props)=>{
     return(
         props.atractions.map(atraction=>(
-            <Col md={3}>
-            <Card style={{ width: '18rem' }}>
-            <Card.Img variant='top' src={atraction.image}/>
-            <Card.Body>
+            <Col md={3} className="mb-4">
+            <Card className="h-100">
+            <Card.Img variant='top' src={atraction.image} className="card-img"/>
+            <Card.Body className="d-flex flex-column justify-content-between">
               <Card.Title>{atraction.title}</Card.Title>
               <Button onClick={() => openLink(atraction.link)}>Dowiedz się więcej</Button>
             </Card.Body>

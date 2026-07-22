@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/nawigator-boostrap/static/css/main.f2f174c0.css",
-    "main.js": "/nawigator-boostrap/static/js/main.5eeb4790.js",
+    "main.css": "/nawigator-boostrap/static/css/main.fa59fff7.css",
+    "main.js": "/nawigator-boostrap/static/js/main.96e258e5.js",
     "static/js/787.6f29b3f6.chunk.js": "/nawigator-boostrap/static/js/787.6f29b3f6.chunk.js",
     "static/media/DSC_0226.jpg": "/nawigator-boostrap/static/media/DSC_0226.bc0ccc9092dfe5240f49.jpg",
     "static/media/DSC_0197.jpg": "/nawigator-boostrap/static/media/DSC_0197.fcc6573bfb0449c58ddc.jpg",
@@ -37,12 +37,12 @@
     "static/media/plaza.jpeg": "/nawigator-boostrap/static/media/plaza.bf51588f18c90bbb72a1.jpeg",
     "static/media/logo.jpg": "/nawigator-boostrap/static/media/logo.5d8574127556a237e42c.jpg",
     "index.html": "/nawigator-boostrap/index.html",
-    "main.f2f174c0.css.map": "/nawigator-boostrap/static/css/main.f2f174c0.css.map",
-    "main.5eeb4790.js.map": "/nawigator-boostrap/static/js/main.5eeb4790.js.map",
+    "main.fa59fff7.css.map": "/nawigator-boostrap/static/css/main.fa59fff7.css.map",
+    "main.96e258e5.js.map": "/nawigator-boostrap/static/js/main.96e258e5.js.map",
     "787.6f29b3f6.chunk.js.map": "/nawigator-boostrap/static/js/787.6f29b3f6.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.f2f174c0.css",
-    "static/js/main.5eeb4790.js"
+    "static/css/main.fa59fff7.css",
+    "static/js/main.96e258e5.js"
   ]
 }

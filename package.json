@@ -1,6 +1,7 @@
 {
   "name": "nawigator-bootstrap",
   "version": "0.1.0",
+  "homepage": "https://Aleks-g3.github.io/nawigator-boostrap",
   "private": true,
   "proxy": "http://localhost:5000",
   "dependencies": {
@@ -14,16 +15,16 @@
     "react-dom": "^17.0.2",
     "react-image-gallery": "^1.2.7",
     "react-leaflet": "^3.2.5",
-    "react-router-bootstrap": "^0.26.1",
-    "react-router-dom": "^6.2.2",
     "react-scripts": "5.0.0",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "set NODE_OPTIONS=--no-deprecation && react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "predeploy": "npm run build",
+    "deploy": "set NODE_OPTIONS=--no-deprecation && gh-pages -d build"
   },
   "eslintConfig": {
     "extends": [
@@ -42,5 +43,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
   }
 }

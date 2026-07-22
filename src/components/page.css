@@ -1,53 +1,48 @@
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    padding: 3rem 0;
+}
+
 @media (max-width:801px) {
-    .atractions{
+    .attractions{
         margin-left: 15%;
         margin-right: 50%;
     }
-    
 }
 
-.card{
+.card {
     font-size: 16px;
     font-family: 'Times New Roman', Times, serif;
     background-color: white !important;
     color: rgb(16, 27, 96) !important;
 }
 
-.card-img{
+.card-img {
     width: 100%;
     height: auto;
 }
 
-span{
+span {
     display: block;
     font-size: 21px;
     font-family: 'Times New Roman', Times, serif;
     color: rgb(16, 27, 96) !important;
 }
 
-.btn{
+.btn {
     background-color: rgb(16, 27, 96) !important;
     border-color: rgb(16, 27, 96) !important;
 }
 
-.social{
+.social {
     height: 21px;
     background: white;
 }
 
-.social-btn{
+.social-btn {
     background-color: white !important;
     border-color: white !important;
 }
-
-.footer{
-    margin-top: 1rem;
-    padding: 1rem;
-    background-color: rgb(235, 195, 64);
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-  }
-
-

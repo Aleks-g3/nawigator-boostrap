@@ -1,10 +1,9 @@
-import {BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import './App.css';
 import NavbarComp from './components/navbarComp';
-import Home from './components/home'
+import Home from "./components/home";
 import About from "./components/about";
 import Contact from "./components/contact";
-import Atractions from "./components/atractions";
+import Attractions from "./components/attractions";
 import Gallery from "./components/gallery";
 import Footer from './components/footer';
 
@@ -12,16 +11,12 @@ import Footer from './components/footer';
 function App() {
   return (
     <div className="App">
-      <Router>
-        <NavbarComp/>
-        <Routes>
-                       <Route path="/" element={<Home/>}/>
-                       <Route path="/o-nas" element={<About/>} />
-                       <Route path="/galeria" element={<Gallery/>}/>
-                       <Route path="/kontakt" element={<Contact/>}/>
-                       <Route path="/atrakcje" element={<Atractions/>}/>
-                   </Routes>
-      </Router>
+      <NavbarComp/>
+      <section id="home"><Home/></section>
+      <section id="o-nas"><About/></section>
+      <section id="galeria"><Gallery/></section>
+      <section id="kontakt"><Contact/></section>
+      <section id="attractions"><Attractions/></section>
       <Footer/>
     </div>
   );

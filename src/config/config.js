@@ -1,18 +1,18 @@
-import Images from "../components/images"
-import Latarnia from "../images/latarnia.png"
-import Motylarnia from "../images/motylarnia.jpg"
-import OceanPark from "../images/ocean-park.png"
-import ParkMiniatur from "../images/park-miniatur.png"
-import Plaza from "../images/plaza.jpeg"
-import Woda from "../images/woda.jpg"
-import R10 from "../images/r10.jpg"
-import PlacZabaw from "../images/plac-zabaw.jpeg"
-import Kuchnia from "../images/kuchnia.jpg"
-import Parking from "../images/parking.jpg"
-import fb from "../images/fb.png"
-import insta from "../images/insta.png"
+import Images from "../components/images";
+import Latarnia from "../images/latarnia.png";
+import Motylarnia from "../images/motylarnia.jpg";
+import OceanPark from "../images/ocean-park.png";
+import ParkMiniatur from "../images/park-miniatur.png";
+import Plaza from "../images/plaza.jpeg";
+import Woda from "../images/woda.jpg";
+import R10 from "../images/r10.jpg";
+import PlacZabaw from "../images/plac-zabaw.jpeg";
+import Kuchnia from "../images/kuchnia.jpg";
+import Parking from "../images/parking.jpg";
+import fb from "../images/fb.png";
+import insta from "../images/insta.png";
 
-const atractions = [
+const attractions = [
     {image:Latarnia, title:"LATARNIA MORSKA W ROZERWIU",link:"http://www.tpnmm.pl/latarnie/rozewie"},
     {image:Motylarnia,title:"MOTYLARNIA W ROZEWIU",link:"https://motylarnia-rozewie.pl/"},
     {image:OceanPark,title:"OCEAN PARK WE WŁADYSŁAWOWIE",link:"http://www.oceanpark.pl/"},
@@ -40,14 +40,14 @@ const cards=[
 const socials = [
     {signature:fb,link:"https://www.facebook.com/Dom-wczasowy-Nawigator-112227893780906", alt:"fb"},
     {signature:insta,link:"https://www.instagram.com/wczasy_nawigator/", alt:"insta"}
-]
+];
 
 const Config = {
     CONTACT:contact,
     TABS:tabs,
     CARDS:cards,
-    ATRACTIONS:atractions,
+    ATTRACTIONS:attractions,
     SOCIALS:socials
-}
+};
 
 export default Config;

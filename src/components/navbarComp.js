@@ -1,51 +1,68 @@
-import React, { Component } from "react";
-import { Navbar, Nav, Container} from "react-bootstrap";
-import logo from "../logo.jpg"
-import main from "../Home-icon.svg.png"
-import "./navbarComp.css"
+import { useState, useEffect, useCallback } from 'react';
+import { Navbar, Nav, Container } from 'react-bootstrap';
+import logo from '../logo.jpg';
+import main from '../Home-icon.svg.png';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { LinkContainer } from "react-router-bootstrap";
-import Config from '../config/config'
-import { SocialButtons } from './socialButtons'
+import './navbarComp.css';
+import Config from '../config/config';
+import { SocialButtons } from './socialButtons';
 
+const sections = ['home', 'o-nas', 'galeria', 'kontakt', 'attractions'];
 
-export default class NavbarComp extends Component {
-    render(){
-        return (
-            <div>
-                <header class="App-header"> 
-                <img src={logo}  alt="logo" />
-                </header>
-                <Navbar expand="sm">
+export default function NavbarComp() {
+    const [active, setActive] = useState('home');
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setActive(entry.target.id);
+                    }
+                });
+            },
+            { rootMargin: '-40% 0px -55% 0px' }
+        );
+
+        sections.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) observer.observe(el);
+        });
+
+        return () => observer.disconnect();
+    }, []);
+
+    const scrollTo = useCallback((id) => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, []);
+
+    return (
+        <>
+            <header className="App-header">
+                <img src={logo} alt="logo" />
+            </header>
+            <div className="sticky-wrapper">
+                <Navbar expand="sm" className="navbar-sticky">
                     <Container>
-                        <Navbar.Toggle aria-controls="responsive-navbar-nav"/>
+                        <Navbar.Toggle aria-controls="responsive-navbar-nav" />
                         <Navbar.Collapse id="responsive-navbar-nav">
-                        <div className="d-flex flex-column flex-sm-row w-100 align-items-center">
-                            <div className="d-none d-sm-block flex-fill"></div>
-                            <Nav defaultActiveKey="/">
-                                <LinkContainer to="/">
-                                    <Nav.Link><img src={main} alt="main"/></Nav.Link>
-                                </LinkContainer>
-                                <LinkContainer to="/o-nas">
-                                    <Nav.Link>O nas</Nav.Link>
-                                </LinkContainer>
-                                <LinkContainer to="/galeria">
-                                    <Nav.Link>Galeria</Nav.Link>
-                                </LinkContainer>
-                                <LinkContainer to="/kontakt">
-                                    <Nav.Link>Kontakt</Nav.Link>
-                                </LinkContainer>
-                                <LinkContainer to="/atrakcje">
-                                    <Nav.Link>Atrakcje</Nav.Link>
-                                </LinkContainer>
-                            </Nav>
-                            <div className="flex-fill d-flex justify-content-end">
-                                <SocialButtons socials={Config.SOCIALS}/>
+                            <div className="d-flex flex-column flex-sm-row w-100 justify-content-center align-items-center gap-1">
+                                <Nav>
+                                    <Nav.Link className={active === 'home' ? 'active' : ''} onClick={() => scrollTo('home')}><img src={main} alt="main" /></Nav.Link>
+                                    <Nav.Link className={active === 'o-nas' ? 'active' : ''} onClick={() => scrollTo('o-nas')}>O nas</Nav.Link>
+                                    <Nav.Link className={active === 'galeria' ? 'active' : ''} onClick={() => scrollTo('galeria')}>Galeria</Nav.Link>
+                                    <Nav.Link className={active === 'kontakt' ? 'active' : ''} onClick={() => scrollTo('kontakt')}>Kontakt</Nav.Link>
+                                    <Nav.Link className={active === 'attractions' ? 'active' : ''} onClick={() => scrollTo('attractions')}>Atrakcje</Nav.Link>
+                                </Nav>
+                                <div>
+                                    <SocialButtons socials={Config.SOCIALS} />
+                                </div>
                             </div>
-                        </div>
                         </Navbar.Collapse>
                     </Container>
-            </Navbar>
+                </Navbar>
             </div>
-    )}
+        </>
+    );
 }

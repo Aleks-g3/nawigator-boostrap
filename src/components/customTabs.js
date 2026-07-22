@@ -5,7 +5,7 @@ export const CustomTabs=(props)=>{
     return(
       <Tabs defaultActiveKey="rooms" fill>
         {props.tabs.map(tab=>(
-          <Tab eventKey={tab.key} title={tab.title} fill>
+          <Tab key={tab.key} eventKey={tab.key} title={tab.title}>
           <MyGallery  photos={tab.photos}/>
         </Tab>
         ))}

@@ -25,6 +25,23 @@ section {
     height: auto;
 }
 
+.about-text {
+    display: block;
+    font-size: 21px;
+    font-family: 'Times New Roman', Times, serif;
+    color: rgb(16, 27, 96);
+    margin-bottom: 1rem;
+}
+
+.about-text:last-child {
+    margin-bottom: 0;
+}
+
+section[id],
+main {
+    scroll-margin-top: 80px;
+}
+
 span {
     display: block;
     font-size: 21px;
@@ -39,6 +56,7 @@ span {
 
 .social {
     height: 21px;
+    width: auto;
     background: white;
 }
 

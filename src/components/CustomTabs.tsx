@@ -10,7 +10,12 @@ export function CustomTabs({ tabs }: CustomTabsProps) {
   return (
     <Tabs defaultActiveKey="rooms" fill>
       {tabs.map((tab) => (
-        <Tab key={tab.key} eventKey={tab.key} title={tab.title}>
+        <Tab
+          key={tab.key}
+          eventKey={tab.key}
+          title={tab.title}
+          mountOnEnter
+        >
           <MyGallery photos={tab.photos} title={tab.title} />
         </Tab>
       ))}

@@ -29,7 +29,10 @@ export function Map({ info }: MapProps) {
   const popupLines = [info.name, info.street, info.city];
 
   return (
-    <div>
+    <div role="region" aria-label="Mapa lokalizacji D.W. Nawigator">
+      <p className="visually-hidden">
+        Lokalizacja: {info.street}, {info.city}.
+      </p>
       <MapContainer
         style={{ height: '300px' }}
         center={position}

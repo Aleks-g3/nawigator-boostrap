@@ -63,6 +63,6 @@ describe('site data', () => {
 describe('withBase', () => {
   it('strips the leading slash and prepends the base path', () => {
     // Vitest sets BASE_URL to '/' in the test environment.
-    expect(withBase('/images/foo.jpg')).toBe('/images/foo.jpg');
+    expect(withBase('/images/foo.webp')).toBe('/images/foo.webp');
   });
 });

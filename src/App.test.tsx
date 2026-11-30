@@ -24,6 +24,31 @@ describe('App', () => {
     expect(screen.getByText('Atrakcje')).toBeInTheDocument();
   });
 
+  it('exposes landmarks, a skip link and a level-one heading', () => {
+    render(<App />);
+    expect(screen.getByRole('main')).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Przejdź do treści' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'D.W. Nawigator',
+    );
+    expect(
+      screen.getByRole('heading', { name: 'Galeria zdjęć' }),
+    ).toBeInTheDocument();
+  });
+
+  it('turns navigation links into real hash links', () => {
+    render(<App />);
+    expect(screen.getByRole('link', { name: 'Galeria' })).toHaveAttribute(
+      'href',
+      '#galeria',
+    );
+    expect(
+      screen.getByRole('link', { name: 'Strona główna' }),
+    ).toHaveAttribute('href', '#home');
+  });
+
   it('renders the guesthouse contact information', () => {
     render(<App />);
     expect(screen.getByText('D.W. Nawigator')).toBeInTheDocument();

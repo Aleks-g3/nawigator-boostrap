@@ -10,3 +10,16 @@
   justify-content: center;
   font-size: calc(10px + 2vmin);
 }
+
+.App-header img {
+  max-width: 100%;
+  height: auto;
+}
+
+a:focus-visible,
+button:focus-visible,
+.nav-link:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid #0a58ca !important;
+  outline-offset: 2px;
+}

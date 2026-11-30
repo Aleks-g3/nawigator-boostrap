@@ -19,7 +19,7 @@ export function MyGallery({ photos, title }: MyGalleryProps) {
     };
   });
 
-  return <ImageGallery items={images} />;
+  return <ImageGallery items={images} lazyLoad />;
 }
 
 export default MyGallery;

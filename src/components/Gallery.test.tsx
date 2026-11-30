@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { Gallery } from './Gallery';
 
@@ -19,16 +19,21 @@ describe('Gallery', () => {
     expect(screen.getByRole('tab', { name: 'Otoczenie' })).toBeInTheDocument();
   });
 
-  it('renders a gallery carousel for each tab with the correct photo count', () => {
+  it('mounts only the active gallery until another tab is opened', async () => {
     render(<Gallery />);
+
     const carousels = screen.getAllByTestId('image-gallery');
-    expect(carousels).toHaveLength(4);
-    // rooms: 8, hall: 2, kitchen: 3, surroundings: 7
-    expect(carousels.map((c) => c.dataset.count)).toEqual([
-      '8',
-      '2',
-      '3',
-      '7',
-    ]);
+    expect(carousels).toHaveLength(1);
+    expect(carousels[0].dataset.count).toBe('8');
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Hol' }));
+
+    await waitFor(() =>
+      expect(screen.getAllByTestId('image-gallery')).toHaveLength(2),
+    );
+    const mounted = screen
+      .getAllByTestId('image-gallery')
+      .map((carousel) => carousel.dataset.count);
+    expect(mounted).toEqual(['8', '2']);
   });
 });

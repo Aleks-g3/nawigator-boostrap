@@ -1,50 +1,43 @@
 {
-  "name": "nawigator-bootstrap",
-  "version": "0.1.0",
-  "homepage": "https://Aleks-g3.github.io/nawigator-boostrap",
+  "name": "nawigator-boostrap",
+  "version": "1.0.0",
   "private": true,
-  "proxy": "http://localhost:5000",
-  "dependencies": {
-    "@testing-library/jest-dom": "^5.16.2",
-    "@testing-library/react": "^12.1.3",
-    "@testing-library/user-event": "^13.5.0",
-    "bootstrap": "^5.1.3",
-    "leaflet": "^1.7.1",
-    "react": "^17.0.2",
-    "react-bootstrap": "^2.2.0",
-    "react-dom": "^17.0.2",
-    "react-image-gallery": "^1.2.7",
-    "react-leaflet": "^3.2.5",
-    "react-scripts": "5.0.0",
-    "web-vitals": "^2.1.4"
-  },
+  "type": "module",
+  "description": "Marketing site for the holiday guesthouse D.W. Nawigator in Ostrowo",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "set NODE_OPTIONS=--no-deprecation && react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "predeploy": "npm run build",
-    "deploy": "set NODE_OPTIONS=--no-deprecation && gh-pages -d build"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "lint": "tsc --noEmit",
+    "images": "node scripts/optimize-images.mjs"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+  "engines": {
+    "node": ">=22.22.2"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "leaflet": "^1.9.4",
+    "react": "^18.3.1",
+    "react-bootstrap": "^2.10.5",
+    "react-dom": "^18.3.1",
+    "react-image-gallery": "^1.3.0",
+    "react-leaflet": "^4.2.1"
   },
   "devDependencies": {
-    "gh-pages": "^6.3.0"
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@types/leaflet": "^1.9.14",
+    "@types/node": "^26.6.11",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "sharp": "^0.35.6",
+    "typescript": "^5.6.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }
